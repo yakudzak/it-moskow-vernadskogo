@@ -1,0 +1,46 @@
+:root {
+  color-scheme: light;
+  --ink: #171a22;
+  --paper: #f5f4ee;
+  --lime: #d3ff6e;
+  font: 16px/1.6 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+a { color: inherit; text-underline-offset: .23em; }
+a:focus-visible { outline: 3px solid #6492ff; outline-offset: 5px; }
+.wrap { width: min(1120px, 100% - 3rem); margin-inline: auto; }
+.bar, nav { display: flex; align-items: center; gap: clamp(.8rem, 3vw, 2rem); }
+.bar { justify-content: space-between; min-height: 72px; }
+.brand { font-weight: 900; text-decoration: none; letter-spacing: -.05em; }
+.brand b { color: #3559a6; }
+nav { font-size: .9rem; }
+.hero {
+  background: linear-gradient(90deg, #121620ed, #12162066), url(campus.webp) center 51% / cover;
+  color: white;
+}
+.hero-inner { min-height: clamp(450px, 63vw, 650px); display: grid; align-content: end; justify-items: start; padding-block: 4rem; }
+.label { font: 700 .77rem/1.5 system-ui, sans-serif; letter-spacing: .13em; }
+.hero .label, footer .label { color: var(--lime); }
+h1, h2 { margin: 0; line-height: .98; letter-spacing: -.07em; }
+h1 { font-size: clamp(3.2rem, 13vw, 9.5rem); }
+h2 { font-size: clamp(2.4rem, 6vw, 5rem); }
+.lead { font-size: clamp(1.05rem, 3vw, 1.6rem); margin: 1.15rem 0 1.6rem; }
+.button { display: inline-block; padding: .8rem 1.1rem; border-radius: .35rem; background: var(--lime); color: var(--ink); font-weight: 750; text-decoration: none; }
+.button:hover { background: white; }
+.about, .footer { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 5vw, 5rem); padding-block: clamp(3rem, 8vw, 7rem); }
+.about { align-items: center; }
+.about p:not(.label) { max-width: 46ch; }
+.arrow { font-weight: 750; }
+figure { margin: 0; }
+img { display: block; width: 100%; height: auto; border-radius: .35rem; }
+figcaption { margin-top: .5rem; font-size: .85rem; }
+footer { background: #171a22; color: white; }
+address { font-style: normal; }
+address p:first-child { margin-top: 0; }
+.footnote { grid-column: 1 / -1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-top: 1px solid #656873; padding-top: 1rem; font-size: .9rem; }
+@media (max-width: 680px) {
+  .wrap { width: calc(100% - 2rem); }
+  .about, .footer { grid-template-columns: 1fr; }
+  .hero { background-position: center, 60% center; }
+}
